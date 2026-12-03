@@ -7,41 +7,8 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            {{-- <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="">
-                    <table class="min-w-full divide-y divide-gray-200">
-                        <thead class="bg-gray-50">
-                            <tr>
-                                <th class="text-center px-6 py-3 text-md font-bold text-black uppercase tracking-wider">
-                                    Total Kategori
-                                </th>
-                                <th class="text-center px-6 py-3 text-md font-bold text-black uppercase tracking-wider">
-                                    Total Item
-                                </th>
-                                <th class="text-center px-6 py-3 text-md font-bold text-black uppercase tracking-wider">
-                                    Total Transaksi
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody class="bg-white divide-y divide-gray-200">
-                            <tr>
-                                <td class="text-center font-bold px-6 py-4 whitespace-nowrap text-md">
-                                    10
-                                </td>
-                                <td class="text-center font-bold px-6 py-4 whitespace-nowrap text-md">
-                                    20
-                                </td>
-                                <td class="text-center font-bold px-6 py-4 whitespace-nowrap text-md">
-                                    30
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div> --}}
-
             <h1 class="text-4xl font-bold text-center mb-4 py-4 text-white">RINGKASAN DATA KASIR</h1>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
                 <div class="bg-white p-4 rounded-lg shadow mx-auto items-center w-full text-center">
                     <h3 class="text-md font-semibold text-gray-700">Total Kategori</h3>
                         <p class="text-3xl font-black mt-4">10</p>
@@ -53,6 +20,39 @@
                 <div class="bg-white p-4 rounded-lg shadow mx-auto items-center w-full text-center">
                     <h3 class="text-md font-semibold text-gray-700">Total Transaksi</h3>
                     <p class="text-3xl font-black mt-4">30</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow mx-auto items-center w-full text-center">
+                    <h3 class="text-md font-semibold text-gray-700">Total Pendapatan</h3>
+                    <p class="text-3xl font-black mt-4 text-green-500 white-space truncate">Rp.30.000.000.000/p>
+                </div>
+            </div>
+            <div class="py-5 bg-gray-100 dark:bg-gray-800 p-4 h-auto w-full max-full mx-auto rounded-lg shadow">
+                <span class="text-lg font-semibold text-gray-300">Stok Menipis</span>
+                <div class="pt-3">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="text-center px-6 py-3 text-left text-xs font-medium text-gray-500 tracking-wider border border-gray-200"
+                                    scope="col">
+                                    Nama Item
+                                </th>
+                                <th class="text-center px-6 py-3 text-left text-xs font-medium text-gray-500 tracking-wider border border-gray-200"
+                                    scope="col">
+                                    Stok
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <!-- 1 data -->
+                            <tr class="">
+                                <th class="text-center py-4 whitespace-nowrap overflow-x-auto border border-gray-200">
+                                    <span class="text-gray-700 font-light">Item 1</span>
+                                </th>
+                                <td class="text-center py-4 whitespace-nowrap overflow-x-auto border border-red-200">
+                                    <span class="text-red-500 font-bold">3</span>
+                                </td>
+                            </tr>
+                        </tbody>
                 </div>
             </div>
         </div>

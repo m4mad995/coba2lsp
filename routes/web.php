@@ -19,6 +19,12 @@ Route::get('/master-item', function () {
 Route::get('/master-transaction', function () {
     return view('MasterTransaction');
 })->middleware(['auth', 'verified'])->name('master.transaction');
+Route::get('/shopping-cart', function () {
+    return view('ShoppingCart');
+})->middleware(['auth', 'verified'])->name('shopping.cart');
+Route::get('/StrukPage', function () {
+    return view('StrukPage');
+})->middleware(['auth', 'verified'])->name('StrukPage');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

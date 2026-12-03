@@ -7,7 +7,7 @@
 
 <div class="flex space-x-4 mt-10">
     {{-- kolom crud kiri --}}
-    <div class="ml-60 py-5 position-absolute bg-gray-100 dark:bg-gray-700 p-4 w-1/4 h-1/4">
+    <div class="ml-60 py-5 position-absolute bg-gray-100 dark:bg-gray-700 p-4 w-1/4 h-1/4 rounded-lg shadow">
         <!-- Main content -->
         
         <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow">
@@ -23,7 +23,7 @@
     </div>
 
     {{-- kolom daftar kategori kolom kanan --}}
-    <div class="ml-100 py-5 position-relative bg-gray-100 dark:bg-gray-700 p-4 w-2/4 h-auto">
+    <div class="ml-100 py-5 position-relative bg-gray-100 dark:bg-gray-700 p-4 w-2/4 h-auto rounded-lg shadow">
         <!-- Main content -->
         <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow">
             <!-- area table -->

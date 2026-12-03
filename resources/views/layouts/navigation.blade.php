@@ -11,18 +11,24 @@
                 </div>
 
                 <!-- Navigation Links -->
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex ">
+                <div class="hidden space-x-5 sm:-my-px sm:ms-10 sm:flex ">
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
                     <x-nav-link :href="route('master.category')" :active="request()->routeIs('master.category')">
-                        {{ __('Master Category') }}
+                        {{ __('Category') }}
                     </x-nav-link>
                     <x-nav-link :href="route('master.item')" :active="request()->routeIs('master.item')">
-                        {{ __('Master Item') }}
+                        {{ __('Product') }}
                     </x-nav-link>
                     <x-nav-link :href="route('master.transaction')" :active="request()->routeIs('master.transaction')">
-                        {{ __('Master Transaction') }}
+                        {{ __('History') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('shopping.cart')" :active="request()->routeIs('shopping.cart')">
+                        {{ __('Showcase') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('StrukPage')" :active="request()->routeIs('StrukPage')">
+                        {{ __('Receipt') }}
                     </x-nav-link>
                 </div>
             </div>
