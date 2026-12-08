@@ -5,24 +5,42 @@
         </h2>
     </x-slot>
 
-    <div class="flex space-x-4 mt-10 justify-center">
+    <div class="flex space-x-4 mt-10 justify-center" x-data="{
+        catalog: [
+            { id: 1, name: 'Item 1', price: 10000, stock: 100, checked: false },
+        ],
+        cart: [],
+        addToCart() {
+            this.catalog.filter(i => i.checked).forEach(i => {
+                if (!this.cart.find(c => c.id === i.id)) this.cart.push({ ...i, qty: 1 });
+                i.checked = false;
+            });
+        },
+        removeFromCart(id) { this.cart = this.cart.filter(c => c.id !== id); },
+        total() { return this.cart.reduce((s, i) => s + i.price * i.qty, 0); }
+    }">
         {{-- tabel list barang yg ada di keranjang (kolom kiri) --}}
 
-        <div class="ml-100 py-5 position-relative bg-gray-100 dark:bg-gray-700 p-4 w-3/4 max-w-4xl h-auto rounded-lg shadow">
-            <div class="font-normal text-normal mb-2 text-left text-gray-300 mb-2 flex justify-between items-center">
+        <div
+            class="py-5 relative bg-gray-100 dark:bg-gray-700 p-4 w-3/4 max-w-4xl h-auto rounded-lg shadow">
+            <div class="font-normal mb-2 text-left text-gray-300 flex justify-between items-center">
                 <span class="text-lg text-gray-300">Daftar Barang</span>
-                <div class="">
-                    <input type="text" placeholder="Cari Barang..."
-                        class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:border-blue-500 placeholder:font-light placeholder:text-gray-400 dark:placeholder:text-normal font-normal text-gray-900">
-                    <select
-                        class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:border-blue-500 font-normal text-gray-900 ml-1">
-                        <option value="">Semua</option>
-                        <option value="kategori-1">Kategori 1</option>
-                        <option value="kategori-2">Kategori 2</option>
-                        <option value="kategori-3">Kategori 3</option>
-                        <option value="kategori-4">Kategori 4</option>
-                    </select>
-                </div>
+                <form method="GET" action="{{ route('shopping.cart') }}" name="searchItems">
+                    <div class="">
+                        <input type="text" placeholder="Cari Barang..."
+                            class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:border-blue-500 placeholder:font-light placeholder:text-gray-400 font-normal text-gray-900">
+                        <button type="submit" @submit.prevent="searchItems"
+                            class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-md ml-1">Cari</button>
+                        <select name="category"
+                            class="pl-3 pr-8 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:border-blue-500 font-normal text-gray-900 ml-1">
+                            <option value="">Semua</option>
+                            <option value="kategori-1">Kategori 1</option>
+                            <option value="kategori-2">Kategori 2</option>
+                            <option value="kategori-3">Kategori 3</option>
+                            <option value="kategori-4">Kategori 4</option>
+                        </select>
+                    </div>
+                </form>
             </div>
 
             <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow">
@@ -54,89 +72,88 @@
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
                         <!-- 1 data -->
-                        <tr class="text-align-left">
-                            <th
-                                class="text-center py-4 whitespace-nowrap overflow-x-auto text-align-left border border-gray-200">
-                                <input type="checkbox" name="item1" value="item1">
-                            </th>
-                            <th
-                                class="text-center py-4 whitespace-nowrap overflow-x-auto text-align-left border border-gray-200">
-                                Item 1
-                            </th>
-                            <td
-                                class="text-center py-4 whitespace-nowrap overflow-x-auto text-align-left border border-gray-200">
-                                Rp 10.000
-                            </td>
-                            <td
-                                class="text-center py-4 whitespace-nowrap overflow-x-auto text-align-left border border-gray-200">
-                                100
-                            </td>
-                            <td
-                                class="text-center py-4 whitespace-nowrap overflow-x-auto text-align-left border border-gray-200">
-                                Rp 1.000.000
-                            </td>
-                        </tr>
+                        <template x-for="item in catalog" :key="item.id">
+                            <tr>
+                                <td class="text-center py-4 border border-gray-200">
+                                    <input type="checkbox" x-model="item.checked">
+                                </td>
+                                <td class="text-center py-4 border border-gray-200" x-text="item.name"></td>
+                                <td class="text-center py-4 border border-gray-200"
+                                    x-text="'Rp ' + item.price.toLocaleString('id-ID')"></td>
+                                <td class="text-center py-4 border border-gray-200" x-text="item.stock"></td>
+                                <td class="text-center py-4 border border-gray-200"
+                                    x-text="'Rp ' + (item.price * item.stock).toLocaleString('id-ID')"></td>
+                            </tr>
+                        </template>
                     </tbody>
                 </table>
             </div>
+            <button type="button" @click="addToCart()"
+                class="mt-3 w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-md">
+                Tambah ke Keranjang
+            </button>
         </div>
         {{-- kolom total harga dan tombol checkout (kolom kanan) --}}
 
-        <div class="ml-100 py-5 position-relative bg-gray-100 dark:bg-gray-700 p-4 w-1/4 h-auto rounded-lg shadow">
+        <div class="py-5 relative bg-gray-100 dark:bg-gray-700 p-4 w-1/4 h-auto rounded-lg shadow">
             <div
-                class="font-semibold text-lg mb-2 text-left text-grey-300 dark:text-gray-300 pb-2 border-b border-gray-300">
+                class="font-semibold text-lg mb-2 text-left text-gray-300 dark:text-gray-300 pb-2 border-b border-gray-300">
                 Ringkasan Pesanan
             </div>
 
             <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow mb-4">
                 <div class="flex justify-between items-center mb-2">
+                    <style>
+                        /* Remove number input spinners */
+                        input[type=number]::-webkit-inner-spin-button,
+                        input[type=number]::-webkit-outer-spin-button {
+                            -webkit-appearance: none;
+                            margin: 0;
+                        }
+
+                        input[type=number] {
+                            -moz-appearance: textfield;
+                        }
+                    </style>
                     <table class="min-w-full divide-y divide-gray-200 bg-white p-2 rounded-sm">
-                        <thead clsass="bg-gray-50">
+                        <thead class="bg-gray-50">
                             <tr class="text-center">
-                                <th class="text-gray-500 font-light tracking-wider font-medium text-xs border border-grey-200 py-1 "
+                                <th class="text-gray-500 font-light tracking-wider font-medium text-xs border border-gray-200 py-1 "
                                     scope="col">Produk</th>
-                                <th class="text-gray-500 font-light tracking-wider font-medium text-xs border border-grey-200 py-1 "
+                                <th class="text-gray-500 font-light tracking-wider font-medium text-xs border border-gray-200 py-1 "
                                     scope="col">Jumlah</th>
-                                <th class="text-gray-500 font-light tracking-wider font-medium text-xs border border-grey-200 py-1 "
+                                <th class="text-gray-500 font-light tracking-wider font-medium text-xs border border-gray-200 py-1 "
                                     scope="col">Total</th>
                             </tr>
                         </thead>
                         <tbody class="bg-white divide-y divide-gray-200">
-                            <tr class="text-center">
-                                <td
-                                    class="py-2 whitespace-nowrap overflow-x-auto text-align-left border border-gray-200">
-                                    Item 1</td>
-                                <td
-                                    class="py-2 whitespace-nowrap overflow-x-auto text-align-left border border-gray-200">
-                                    <div class="flex items-center justify-center gap-1">
-                                        <button
-                                            class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-1 px-2 rounded-l">
-                                            -
-                                        </button>
-                                        <input type="number" value="1" min="1"
-                                            class="w-10 px-2 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring focus:border-blue-500 text-center no-spinners">
-                                        <style>
-                                            /* Remove number input spinners */
-                                            input[type=number]::-webkit-inner-spin-button,
-                                            input[type=number]::-webkit-outer-spin-button {
-                                                -webkit-appearance: none;
-                                                margin: 0;
-                                            }
-
-                                            input[type=number] {
-                                                -moz-appearance: textfield;
-                                            }
-                                        </style>
-                                        <button
-                                            class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-1 px-2 rounded-r">
-                                            +
-                                        </button>
-                                    </div>
-                                </td>
-                                <td
-                                    class="py-2 whitespace-nowrap overflow-x-auto text-align-left border border-gray-200">
-                                    Rp 1.000.000</td>
+                            <tr class="text-center" x-show="cart.length === 0">
+                                <td colspan="3" class="py-4 text-gray-400">Belum ada barang dipilih</td>
                             </tr>
+                            <template x-for="item in cart" :key="item.id">
+                                <tr class="text-center">
+                                    <td class="py-2 border border-gray-200" x-text="item.name"></td>
+                                    <td class="py-2 border border-gray-200">
+                                        <div class="flex items-center justify-center gap-1">
+                                            <button type="button"
+                                                class="px-2 py-1 bg-gray-200 rounded-md hover:bg-gray-300"
+                                                @click="item.qty = Math.max(1, item.qty - 1)">−</button>
+                                            <input type="number" x-model.number="item.qty" min="1"
+                                                class="w-12 text-center border border-gray-300 rounded-md">
+                                            <button type="button"
+                                                class="px-2 py-1 bg-gray-200 rounded-md hover:bg-gray-300"
+                                                @click="item.qty++">+</button>
+                                        </div>
+                                    </td>
+                                    <td class="py-2 border border-gray-200">
+                                        <span x-text="'Rp ' + (item.price * item.qty).toLocaleString('id-ID')"></span>
+                                        <button type="button" @click="removeFromCart(item.id)"
+                                            class="text-red-500 hover:text-red-700 font-bold text-sm leading-none"
+                                            title="Hapus dari keranjang">✕</button>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
                     </table>
                 </div>
             </div>
@@ -144,16 +161,20 @@
             <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow">
                 <div class="flex justify-between items-center mb-4">
                     <span class="text-gray-300 font-semibold">Total Harga:</span>
-                    <span class="text-gray-300 font-bold">Rp 1.000.000</span>
+                    <span class="text-gray-300 font-bold" x-text="'Rp ' + total().toLocaleString('id-ID')">Rp 0</span>
                 </div>
-                <div class="mb-2">
-                    <span class="text-gray-500 font-semibold">Nominal Bayar</span>
-                    <br>
-                    <input type="text" placeholder="Rp. 1.000.000"
-                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:border-blue-500">
-                </div>
-                <button type="submit"
-                    class="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-md w-full hover:bg-green-600">Checkout</button>
+                <form onsubmit="event.preventDefault()" method="POST">
+                    @csrf
+                    <div class="mb-2">
+                        <span class="text-gray-500 font-semibold">Nominal Bayar</span>
+                        <br>
+                        <input type="text" placeholder="Rp. 1.000.000" name="pay_total"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:border-blue-500">
+                    </div>
+                    <button type="submit"
+                        class="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-md w-full">Checkout</button>
+
+                </form>
             </div>
         </div>
     </div>

@@ -3,14 +3,15 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use PhpParser\Node\Stmt\Return_;
+
 
 class item extends Model
 {
     protected $fillable = [
         'name',
         'price',
-        'stock'
+        'stock',
+        'category_id'
     ];
 
     public function category() {

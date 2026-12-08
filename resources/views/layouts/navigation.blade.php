@@ -15,10 +15,10 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('master.category')" :active="request()->routeIs('master.category')">
+                    <x-nav-link :href="route('categories.index')" :active="request()->routeIs('categories.index')">
                         {{ __('Category') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('master.item')" :active="request()->routeIs('master.item')">
+                    <x-nav-link :href="route('items.index')" :active="request()->routeIs('items.index')">
                         {{ __('Product') }}
                     </x-nav-link>
                     <x-nav-link :href="route('master.transaction')" :active="request()->routeIs('master.transaction')">

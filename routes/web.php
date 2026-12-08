@@ -2,26 +2,34 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ItemController;
+use App\Http\Controllers\DashboardController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('dashboard');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-Route::get('/master-category', function () {
-    return view('MasterCategory');
-})->middleware(['auth', 'verified'])->name('master.category'); 
-Route::get('/master-item', function () {
-    return view('MasterItem');
-})->middleware(['auth', 'verified'])->name('master.item');
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::resource('categories', CategoryController::class)
+        ->only(['index', 'store', 'update', 'destroy']);
+    
+
+    Route::resource('items', ItemController::class)
+        ->only(['index', 'store', 'update', 'destroy']);
+    
+});
+
 Route::get('/master-transaction', function () {
     return view('MasterTransaction');
 })->middleware(['auth', 'verified'])->name('master.transaction');
+
 Route::get('/shopping-cart', function () {
     return view('ShoppingCart');
 })->middleware(['auth', 'verified'])->name('shopping.cart');
+
 Route::get('/StrukPage', function () {
     return view('StrukPage');
 })->middleware(['auth', 'verified'])->name('StrukPage');

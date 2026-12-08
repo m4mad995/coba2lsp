@@ -10,9 +10,16 @@ class CategoryController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $search = $request -> query('search');
+
+        $categories = Category::when($search, function ($q, $search) {
+            $q->where('name', 'like', "%{$search}%");
+        })
+        ->orderBy('id')
+        ->get();
+        return view('MasterCategory', compact('categories'));
     }
 
     /**
@@ -20,7 +27,7 @@ class CategoryController extends Controller
      */
     public function create()
     {
-        //
+        
     }
 
     /**
@@ -28,7 +35,13 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $data = $request->validate([
+            'name'=> ['required', 'string', 'max:255', 'unique:categories' ],
+        ], [], ['name' => 'Nama Kategori']);
+
+        Category::create($data);
+
+        return back()->with('success', 'Kategori berhasil ditambahkan');
     }
 
     /**
@@ -52,7 +65,13 @@ class CategoryController extends Controller
      */
     public function update(Request $request, category $category)
     {
-        //
+        $data = $request->validate([
+            'name'=> ['required', 'string', 'max:255', 'unique:categories,name,'.$category->id ],
+        ], [], ['name' => 'Nama Kategori']);
+
+        $category->update($data);
+
+        return back()->with('success', 'Kategori berhasil diubah');
     }
 
     /**
@@ -60,6 +79,12 @@ class CategoryController extends Controller
      */
     public function destroy(category $category)
     {
-        //
+        if($category->items()->exists()) {
+            return back()->with('error', 'Kategori tidak dapat dihapus karena memiliki item terkait');
+        }
+
+        $category->delete();
+
+        return back()->with('success', 'Kategori berhasil dihapus');
     }
 }

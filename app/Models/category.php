@@ -9,7 +9,7 @@ class category extends Model
     protected $fillable = [
         'name'
     ];
-    public function item(){
+    public function items(){
         return $this->hasMany(item::class);
     }
 }
