@@ -36,6 +36,10 @@ Route::get('/Struk/{transaction}', [TransactionController::class, 'show'])
     ->middleware(['auth', 'verified'])
     ->name('StrukPage');
 
+Route::post('/checkout', [TransactionController::class, 'store'])
+    ->middleware(['auth', 'verified'])
+    ->name('checkout');
+
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

@@ -173,15 +173,16 @@
                     <span class="text-gray-300 font-semibold">Total Harga:</span>
                     <span class="text-gray-300 font-bold" x-text="'Rp ' + total().toLocaleString('id-ID')">Rp 0</span>
                 </div>
-                <form onsubmit="event.preventDefault()" method="POST">
+                <form method="POST" action="{{ route('checkout') }}" @submit="cart.length    === 0 && $event.preventDefault()">
                     @csrf
                     <div class="mb-2">
-                        <span class="text-gray-500 font-semibold">Nominal Bayar</span>
+                        <span class="text-gray-500 font-semibold">Nominal Bayar (RP)</span>
                         <br>
-                        <input type="text" placeholder="Rp. 1.000.000" name="pay_total"
+                        <input type="number" placeholder="Rp. 1.000" name="pay_total" min="0" required
                             class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:border-blue-500">
                     </div>
-                    <button type="submit"
+                    <input type="hidden" name="cart" :value="JSON.stringify(cart)">
+                    <button type="submit" :disabled="cart.length === 0"
                         class="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-md w-full">Checkout</button>
 
                 </form>

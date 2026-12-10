@@ -5,6 +5,12 @@
         </h2>
     </x-slot>
 
+    @if (session('success'))
+        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4 ">
+            {{ session('success') }}
+        </div>
+    @endif
+
     <div class="py-12">
         <div class="mx-auto border border-gray-200 bg-white p-5 rounded-lg shadow max-w-md">
             <div class="border-b border-gray-200 mb-4 pb-2">
