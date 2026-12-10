@@ -57,7 +57,7 @@ class TransactionController extends Controller
                 return back()->with('error', 'jumlah item tidak valid');
             }
             if ($item->stock < $qty){
-                return back()->with('error', "stok {$item->name} kurang (tersisa{$item->stock})");
+                return back()->with('error', "stok {$item->name} kurang (tersisa {$item->stock})");
             }
 
             $total += $item->price * $qty; //harga dari db
