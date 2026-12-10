@@ -27,9 +27,6 @@
                     <x-nav-link :href="route('shopping.cart')" :active="request()->routeIs('shopping.cart')">
                         {{ __('Showcase') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('StrukPage')" :active="request()->routeIs('StrukPage')">
-                        {{ __('Receipt') }}
-                    </x-nav-link>
                 </div>
             </div>
 

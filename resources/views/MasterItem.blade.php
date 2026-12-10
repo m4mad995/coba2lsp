@@ -84,8 +84,8 @@
                         <input type="text" name="search" placeholder="pilih opsi lalu klik cari utk memfilter"
                             class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-gray-200"
                             value="{{ request('search') }}">
-                        <select name="category_id" class="ml-2 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:border-blue-500">
-                            <option value="">Semua Kategori</option>
+                        <select name="category_id" class="ml-2 pl-3 pr-8 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:border-blue-500">
+                            <option value="">Semua</option>
                             @foreach ($categories as $category)
                                 <option value="{{ $category->id }}"
                                     {{ request('category_id') == $category->id ? 'selected' : ''}}>

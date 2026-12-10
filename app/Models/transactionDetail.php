@@ -11,7 +11,7 @@ class transactionDetail extends Model
     ];
 
     public function transaction(){
-        return $this->hasMany(transaction::class);
+        return $this->belongsTo(transaction::class);
     }
     public function item(){
         return $this->belongsTo(item::class);

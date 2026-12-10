@@ -12,7 +12,8 @@ class TransactionController extends Controller
      */
     public function index()
     {
-        //
+        $transactions = transaction::with('user')->latest()->get();
+        return view('MasterTransaction', compact('transactions'));
     }
 
     /**
@@ -36,7 +37,8 @@ class TransactionController extends Controller
      */
     public function show(transaction $transaction)
     {
-        //
+        $transaction->load('transactionDetail.item', 'user');
+        return view('StrukPage', compact('transaction'));
     }
 
     /**

@@ -6,10 +6,17 @@
     </x-slot>
 
     <div class="flex space-x-4 mt-10 justify-center" x-data="{
-        catalog: [
-            { id: 1, name: 'Item 1', price: 10000, stock: 100, checked: false },
-        ],
+        catalog: @js($catalog),
         cart: [],
+        query: '',
+        categoryId: '',
+        get filtered() {
+            return this.catalog.filter(i => {
+                const cocokNama = i.name.toLowerCase().includes(this.query.toLowerCase());
+                const cocokKat = !this.categoryId || i.category_id == this.categoryId;
+                return cocokNama && cocokKat;
+            });
+        },
         addToCart() {
             this.catalog.filter(i => i.checked).forEach(i => {
                 if (!this.cart.find(c => c.id === i.id)) this.cart.push({ ...i, qty: 1 });
@@ -25,22 +32,19 @@
             class="py-5 relative bg-gray-100 dark:bg-gray-700 p-4 w-3/4 max-w-4xl h-auto rounded-lg shadow">
             <div class="font-normal mb-2 text-left text-gray-300 flex justify-between items-center">
                 <span class="text-lg text-gray-300">Daftar Barang</span>
-                <form method="GET" action="{{ route('shopping.cart') }}" name="searchItems">
                     <div class="">
-                        <input type="text" placeholder="Cari Barang..."
+                        <input type="text" placeholder="Cari Barang..." name="search" x-model="query"
                             class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:border-blue-500 placeholder:font-light placeholder:text-gray-400 font-normal text-gray-900">
-                        <button type="submit" @submit.prevent="searchItems"
-                            class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-md ml-1">Cari</button>
-                        <select name="category"
+                        <select x-model="categoryId"
                             class="pl-3 pr-8 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:border-blue-500 font-normal text-gray-900 ml-1">
                             <option value="">Semua</option>
-                            <option value="kategori-1">Kategori 1</option>
-                            <option value="kategori-2">Kategori 2</option>
-                            <option value="kategori-3">Kategori 3</option>
-                            <option value="kategori-4">Kategori 4</option>
+                            @foreach ($categories as $category)
+                                <option value="{{ $category->id }}">
+                                    {{ $category->name }}
+                                </option>
+                            @endforeach
                         </select>
                     </div>
-                </form>
             </div>
 
             <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow">
@@ -72,7 +76,7 @@
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
                         <!-- 1 data -->
-                        <template x-for="item in catalog" :key="item.id">
+                        <template x-for="item in filtered" :key="item.id">
                             <tr>
                                 <td class="text-center py-4 border border-gray-200">
                                     <input type="checkbox" x-model="item.checked">
@@ -85,6 +89,12 @@
                                     x-text="'Rp ' + (item.price * item.stock).toLocaleString('id-ID')"></td>
                             </tr>
                         </template>
+
+                        <tr x-show="filtered.length === 0">
+                            <td colspan="5" class="text-center py-4 text-gray-400">
+                                tidak ada barang yang cocok
+                            </td>
+                        </tr>
                     </tbody>
                 </table>
             </div>

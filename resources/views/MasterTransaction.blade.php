@@ -40,27 +40,22 @@
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
                         <!-- 1 data -->
-                        <tr class="">
-                            <th class="text-center py-4 whitespace-nowrap overflow-x-auto border border-gray-200">
-                                TRX 001
-                            </th>
-                            <th class="text-center py-4 whitespace-nowrap overflow-x-auto border border-gray-200">
-                                budi
-                            </th>
-                            <td class="text-center py-4 whitespace-nowrap overflow-x-auto border border-gray-200">
-                                12-12-2026 07.56
-                            </td>
-                            <td class="text-center py-4 whitespace-nowrap overflow-x-auto border border-gray-200">
-                                Rp 1.000.000
-                            </td>
-                            <td class="text-center py-4 whitespace-nowrap border border-gray-200">
-                                Rp 1.000.000
-                            </td>
-                            <td class="text-center py-4 whitespace-nowrap overflow-x-auto border border-gray-200">
-                                <a href="{{ route('StrukPage') }}" class="bg-blue-500 hover:bg-blue-700 text-white font-sm py-1 px-2 rounded">Lihat Struk</a>
-                            </td>
-                        </tr>
-                       
+                        @forelse ($transactions as $transaction )
+                            <tr>
+                               <td class="text-center py-4 whitespace-nowrap border border-gray-200">TRX - {{ $transaction->id }}</td>
+                               <td class="text-center py-4 whitespace-nowrap border border-gray-200">{{$transaction->User->name ?? '-'}}</td>
+                               <td class="text-center py-4 whitespace-nowrap border border-gray-200">{{$transaction->date}}</td>
+                               <td class="text-center py-4 whitespace-nowrap border border-gray-200">Rp. {{number_format($transaction->total, 0, ',' , '.')}}</td> 
+                               <td class="text-center py-4 whitespace-nowrap border border-gray-200">Rp. {{number_format($transaction->pay_total, 0, ',' , '.')}}</td>
+                               <td class="text-center py-4 whitespace-nowrap border border-gray-200">
+                                <a href="{{ route('StrukPage', $transaction->id) }}" class="px-2 py-2 w-full rounded-md bg-blue-500 hover:bg-blue-700 text-white font-md justify-center text-center">lihat struk</a>
+                               </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="6" class="text-center py-6 text-gray-400">Belum ada transaksi</td>
+                            </tr>
+                        @endforelse
                     </tbody>
                 </table>
         </div>

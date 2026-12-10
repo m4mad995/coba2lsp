@@ -19,7 +19,7 @@
                 </div>
                 <div class="bg-white p-4 rounded-lg shadow mx-auto items-center w-full text-center">
                     <h3 class="text-md font-semibold text-gray-700">Total Transaksi</h3>
-                    <p class="text-3xl font-black mt-4 text-black-800 truncate">{{ $totalTransaksi }}</p>
+                    <p class="text-3xl font-black mt-4 text-black-800 truncate">{{ $totalTransaksi; }}</p>
                 </div>
                 <div class="bg-white p-4 rounded-lg shadow mx-auto items-center w-full text-center">
                     <h3 class="text-md font-semibold text-gray-700">Total Pendapatan</h3>
