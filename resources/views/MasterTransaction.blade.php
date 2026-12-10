@@ -9,6 +9,19 @@
     <div class="py-5 bg-gray-100 dark:bg-gray-700 p-4 h-auto w-full max-w-5xl mx-auto rounded-lg shadow">
         <div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow">
            <!-- area table -->
+           <form method="GET" action="{{ route('master.transaction') }}" class="mb-4">
+            {{-- <input type="text" name="search" value="{{ request('search') }}" placeholder="cari id transaksi atau nama kasir"> --}}
+            <div class="flex items-center">
+                <input type="text" name="search" placeholder="cari id transaksi atau nama kasir" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-gray-200"
+                    value="{{ request('search') }}">
+                <button type="submit" 
+                class="ml-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-md">Cari
+                </button>
+                @if (request('search'))
+                    <a href="{{ route('master.transaction') }}" class="ml-2 bg-gray-500 hover:bg-gray-600 text-white font-semibold py-2 px-4 rounded-md">reset</a>
+                @endif
+            </div>
+           </form>
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50">
                         <tr>
@@ -58,6 +71,9 @@
                         @endforelse
                     </tbody>
                 </table>
+                <div class="mt-4">
+                    {{ $transactions->links() }}
+                </div>
         </div>
 
     </div>
