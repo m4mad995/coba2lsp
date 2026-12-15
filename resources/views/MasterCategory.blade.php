@@ -20,7 +20,7 @@
     @endif
 
 
-    <div class="flex space-x-4 mt-10 justify-center" x-data="{ edit: null, del: null }">
+    <div class="flex space-x-4 mt-10 justify-center items-start" x-data="{ edit: null, del: null }">
         {{-- kolom crud kiri --}}
         <div class="py-5 relative bg-gray-100 dark:bg-gray-700 p-4 w-1/4 h-auto rounded-lg shadow">
             <!-- Main content -->

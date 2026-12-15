@@ -20,6 +20,8 @@
 
     <div class="flex space-x-4 mt-10 justify-center" x-data="{
         catalog: @js($catalog),
+        page:1,
+        perPage:10,
         cart: [],
         query: '',
         categoryId: '',
@@ -29,6 +31,17 @@
                 const cocokKat = !this.categoryId || i.category_id == this.categoryId;
                 return cocokNama && cocokKat;
             });
+        },
+        get totalPages() {
+            return Math.max(1, Math.ceil(this.filtered.length / this.perPage));
+        },
+        get paged () {
+            const start = (this.page - 1) * this.perPage;
+            return this.filtered.slice(start, start + this.perPage);
+        },
+        init () {
+            this.$watch('query', ()=> this.page = 1);
+            this.$watch('categoryId', ()=> this.page = 1);
         },
         addToCart() {
             this.catalog.filter(i => i.checked).forEach(i => {
@@ -89,7 +102,7 @@
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
                         <!-- 1 data -->
-                        <template x-for="item in filtered" :key="item.id">
+                        <template x-for="item in paged" :key="item.id">
                             <tr>
                                 <td class="text-center py-4 border border-gray-200">
                                     <input type="checkbox" x-model="item.checked">
@@ -110,6 +123,15 @@
                         </tr>
                     </tbody>
                 </table>
+                <div x-show="totalPages > 1" class="mt-3 flex items-center justify-between">
+                    <button type="button" @click="page--" :disabled="page === 1" class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed ">
+                        sebelumnya
+                    </button>
+                    <span class="text-sm text-gray-400" x-text="'Halaman ' + page + ' dari ' + totalPages"></span>
+                    <button type="button" @click="page++" :disabled="page === totalPages" class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed">
+                        berikutnya
+                    </button>
+                </div> 
             </div>
             <button type="button" @click="addToCart()"
                 class="mt-3 w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-md">
